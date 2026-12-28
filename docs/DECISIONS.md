@@ -53,7 +53,7 @@ Record important decisions here. Each entry should include context, decision, co
 ## How to add a decision
 
 ```md
-## ADR-007 — Decision title
+## ADR-008 — Decision title
 
 - **Status:** Proposed | Accepted | Superseded
 - **Date:** YYYY-MM-DD
@@ -63,3 +63,12 @@ Record important decisions here. Each entry should include context, decision, co
 - **Consequences:**
 - **References:**
 ```
+
+
+## ADR-007 - Next.js, early homepage, and AI assistant wording
+
+- **Status:** Accepted
+- **Date:** 2026-12-28
+- **Context:** The homepage is wanted before the full roadmap is complete.
+- **Decision:** Use Next.js, React, TypeScript, and Tailwind CSS. Build the homepage first in a minimal apps/web with labelled demo data. Use general "AI assistant" wording in documentation.
+- **Consequences:** No database or API yet. Phase 1 and Phase 5 remain incomplete.

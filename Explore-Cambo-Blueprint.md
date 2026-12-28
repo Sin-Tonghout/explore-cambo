@@ -60,7 +60,9 @@ Validate every text, icon, border, focus, hover, and disabled combination. Do no
 - Solid colors; no decorative gradients by default.
 - Lucide icons, not emoji.
 - Custom wordmark and original simple temple/landscape mark; SVG and favicon.
-- Motion is subtle, purposeful, and never blocks content.
+- Motion is subtle and purposeful: brief page/section reveals, card hover feedback, control transitions, and planner/map state feedback only where useful.
+- Add selective CSS 3D depth to a few hero/editorial/card moments (very slight perspective/layering); keep text and controls stable. No full 3D engine for decoration.
+- Respect `prefers-reduced-motion`, touch/coarse-pointer input, keyboard use, and low-end mobile performance. See `docs/DESIGN.md` for motion/3D limits and QA.
 
 ### UX quality standard (mandatory)
 Explore Cambo must be a premium travel companion that is effortless for first-time visitors, not merely a visually impressive travel directory. Each screen must have one clear purpose and primary action, plain-language navigation, progressive disclosure, visible feedback, and a useful recovery path. The experience must remain readable and usable on mobile, in Khmer and English, on slow connections, and with keyboard or assistive technology.
@@ -80,7 +82,8 @@ The codebase must be easy to understand, navigate, maintain, and extend. Prefer 
 | Web | Next.js App Router + React + TypeScript | Server/client boundaries deliberate |
 | Styling | Tailwind CSS + shadcn/ui | Customize components to brand |
 | Icons | Lucide | Consistent stroke weight |
-| Motion | GSAP + CSS | Use GSAP selectively |
+| Motion | CSS transitions + selective GSAP | CSS first; GSAP only for coordinated sequences |
+| 3D depth | CSS perspective/transforms | Lightweight, optional accents; no WebGL engine for decoration |
 | API | Express + Node.js + TypeScript | Versioned REST API |
 | Validation | Zod | Shared schemas where appropriate |
 | Database | MySQL | AMPPS local development |
@@ -338,13 +341,20 @@ This is a planning document, not implemented application code. Brand and stack c
 
 ## 15. Account skills, plugins, connectors, and integration review (mandatory)
 
-Before selecting a provider, starting a substantial feature, or beginning a new phase, inspect the tools and skills available in the user's current ChatGPT account/session. Read relevant installed skills, inspect connected plugins/connectors and their actual actions, and check native tools before proposing new dependencies. Follow the detailed process in `docs/INTEGRATIONS_AND_ACCOUNT_TOOLS.md`.
+Before selecting a provider, starting a substantial feature, or beginning a new phase, inspect the tools and skills available in the user's current AI assistant account/session. Read relevant installed skills, inspect connected plugins/connectors and their actual actions, and check native tools before proposing new dependencies. Follow the detailed process in `docs/INTEGRATIONS_AND_ACCOUNT_TOOLS.md`.
 
 Important distinctions:
-- A skill available to ChatGPT is guidance for the assistant; it is not automatically a dependency in the Explore Cambo codebase.
-- A connected ChatGPT plugin/connector can help with research or work inside ChatGPT; it is not automatically callable by the deployed Explore Cambo website or API.
+- A skill available to an AI assistant is guidance for the assistant; it is not automatically a dependency in the Explore Cambo codebase.
+- A connected AI assistant plugin/connector can help with research or work inside an AI assistant; it is not automatically callable by the deployed Explore Cambo website or API.
 - A plugin listed in a directory as available is not the same as installed or connected. Verify its status and usable actions.
 - Do not install/connect services or change permissions without the user's approval.
-- Choose production APIs and SDKs based on technical fit, Cambodia coverage, pricing, quotas, terms, privacy, reliability, and maintenance—not simply because a ChatGPT plugin exists.
+- Choose production APIs and SDKs based on technical fit, Cambodia coverage, pricing, quotas, terms, privacy, reliability, and maintenance—not simply because an AI assistant plugin exists.
 
 Record the date of each capability audit, what was checked, connection status, relevant findings, and the resulting decision in `docs/INTEGRATIONS_AND_ACCOUNT_TOOLS.md`. Recheck at the start of each major phase.
+
+
+## Early homepage exception (2026-12-28)
+
+The homepage may be built before Phase 5 in a minimal `apps/web` Next.js setup.
+It needs no database or API. Sample content must be clearly labelled as demo data.
+This does not mark Phase 1 or Phase 5 as complete.

@@ -71,6 +71,11 @@ Do not assume a feature exists because it is described here. The repository star
 - Use Lucide icons; do not use emoji as interface icons.
 - Do not introduce gradients unless the design system is deliberately revised.
 - Respect `prefers-reduced-motion`.
+- Keep motion restrained and purposeful: use it for feedback, hierarchy, and meaningful transitions, not as constant decoration. Follow the duration, placement, and behavior rules in `docs/DESIGN.md`.
+- Use CSS transitions first; use GSAP only for sequences that genuinely need coordination. Do not add another animation or 3D dependency without a documented product need and dependency review.
+- Use 3D sparingly through lightweight CSS perspective/layering. Do not introduce Three.js, React Three Fiber, WebGL, or heavy 3D assets for decorative effects.
+- Disable nonessential motion/tilt for `prefers-reduced-motion` and coarse-pointer/touch contexts. Provide a complete static fallback; never rely on motion or depth to communicate meaning.
+- Never tilt or distort readable text, forms, maps, controls, or interactive hit targets. Keep maps geographically stable and check low-end mobile performance.
 - Every interactive element needs keyboard support, visible focus, an accessible name, and appropriate disabled/loading states.
 - Target WCAG 2.2 AA for the web experience.
 - Test Khmer font coverage, line height, wrapping, truncation, and mixed Khmer/Latin content.
@@ -112,13 +117,13 @@ Never claim tests passed unless they were actually run. Never mark a roadmap ite
 ## 10. Account skills, plugins, connectors, and tools (mandatory)
 
 Before planning a substantial feature, choosing an external provider, or starting a new development phase:
-1. Check the skills actually available in the current ChatGPT account/session. Read relevant skill instructions before using them; never guess a skill name or URI.
+1. Check the skills actually available in the current AI assistant account/session. Read relevant skill instructions before using them; never guess a skill name or URI.
 2. Check available connected plugins/connectors and their usable actions. Distinguish **connected/usable**, **available but not installed**, **pending**, and **unavailable**. A marketplace search result is not proof that an integration is connected.
 3. Check built-in tools and existing project dependencies first. Prefer a capability already available over adding another service or package.
 4. Search the plugin directory only when an external capability is genuinely needed and no current tool/connection can provide it. Choose the smallest useful set.
 5. Never install, connect, authorize, or change permissions without the user's explicit approval. Explain any connection the user must complete.
 6. Verify that a connected integration exposes the exact actions and data needed. Do not assume a plugin supports arbitrary APIs, production credentials, or direct application runtime access.
-7. Keep ChatGPT account tools separate from Explore Cambo's production integrations. A ChatGPT connector may help with research or project work but is not automatically a backend service that the deployed website can call.
+7. Keep AI assistant account tools separate from Explore Cambo's production integrations. An AI assistant connector may help with research or project work but is not automatically a backend service that the deployed website can call.
 8. Record the check date, relevant available skills/tools, connection status, decision, and any limitation in `docs/INTEGRATIONS_AND_ACCOUNT_TOOLS.md`. Recheck when starting a later phase because account availability can change.
 
 Do not add dependencies, paid APIs, or external services just because they appear in a search result. Compare functionality, Cambodia coverage, pricing, quotas, licensing, data privacy, reliability, and maintenance before recommending one.
@@ -133,3 +138,15 @@ At the end of a task, report:
 - Any migration, environment variable, or manual setup required.
 
 Keep progress notes factual. Do not rewrite unrelated files or change public API contracts without documenting the reason.
+
+
+## Early homepage exception (2026-12-28)
+
+The homepage may be built before Phase 5 in a minimal `apps/web` Next.js setup.
+It needs no database or API. Sample content must be clearly labelled as demo data.
+This does not mark Phase 1 or Phase 5 as complete.
+
+## AI assistant tools
+
+Before starting a task, check available AI assistant capabilities, tools, skills, plugins,
+connectors, and relevant integrations when they can materially help the task.

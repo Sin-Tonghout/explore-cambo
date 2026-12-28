@@ -184,6 +184,6 @@ Jobs must be retry-safe and idempotent where possible.
 
 Before choosing external services, follow `INTEGRATIONS_AND_ACCOUNT_TOOLS.md` to inspect current account skills, plugins/connectors, and built-in tools. This review helps with research and provider discovery, but does not replace production engineering decisions.
 
-A ChatGPT skill is assistant guidance. A ChatGPT connector is an account-level connection. Neither is automatically available to the Explore Cambo runtime. Production features must use an officially supported API/SDK or a backend integration that the project explicitly configures, secures, tests, and deploys. Keep credentials server-side.
+An AI assistant skill is assistant guidance. An AI assistant connector is an account-level connection. Neither is automatically available to the Explore Cambo runtime. Production features must use an officially supported API/SDK or a backend integration that the project explicitly configures, secures, tests, and deploys. Keep credentials server-side.
 
 For each proposed provider, document the required capability, API/SDK, Cambodia coverage, pricing and quotas, licensing/attribution, data protection, reliability, fallback behavior, and exit/replacement plan. Do not commit to a provider until these checks are complete.

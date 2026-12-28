@@ -5,7 +5,7 @@
 ## Phase 0 — Confirm the plan
 
 - [ ] Review product scope and MVP exclusions.
-- [ ] Audit currently available ChatGPT account skills, connected plugins/connectors, and native tools; record status and relevant capabilities in `docs/INTEGRATIONS_AND_ACCOUNT_TOOLS.md`.
+- [ ] Audit currently available AI assistant account skills, connected plugins/connectors, and native tools; record status and relevant capabilities in `docs/INTEGRATIONS_AND_ACCOUNT_TOOLS.md`.
 - [ ] Confirm brand palette and typography.
 - [ ] Confirm local AMPPS/MySQL version.
 - [ ] Verify Node.js and package-manager versions.

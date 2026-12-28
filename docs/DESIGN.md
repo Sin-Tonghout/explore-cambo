@@ -92,17 +92,82 @@ Every component needs hover, focus-visible, active, disabled, loading, and error
 - Clear publish/moderation states.
 - Audit history and permission-aware actions.
 
-## 5. Motion
+## 5. Motion and interaction
 
-- GSAP for selective scroll reveals and editorial transitions.
-- CSS transitions for ordinary hover/focus states.
-- Keep motion short and purposeful.
-- Never delay access to content for animation.
-- Respect `prefers-reduced-motion`.
-- Avoid parallax that harms readability, battery, or performance.
-- Provide non-motion alternatives for essential information.
+### Motion direction
 
-## 6. Responsive behavior
+Use a small, consistent motion language to make Explore Cambo feel responsive and welcoming. Motion is a supporting detail, not the visual identity. Most of the interface should remain still.
+
+### Where to use motion
+
+- **Page entry:** a short fade/slide for the page's main heading or first content group. Do not hide the page behind an intro sequence.
+- **Scroll reveal:** reveal only a few important sections (for example, a featured destination collection or editorial story) once as they enter view. Avoid animating every card, paragraph, or line of text.
+- **Cards:** a subtle lift and shadow change on hover; keep the image and text stable enough to read.
+- **Buttons and controls:** quick hover, pressed, selected, and focus feedback. Loading indicators must communicate actual loading state.
+- **Navigation and overlays:** short, consistent transitions for menus, drawers, dialogs, map sheets, and tabs.
+- **Trip planner:** animate an activity's move/reorder only when it helps users understand where it went. Provide keyboard-accessible alternatives and a clear reduced-motion behavior.
+- **Maps:** use restrained marker selection/highlight feedback. Do not animate all markers continuously.
+
+### Timing and behavior
+
+Use these as starting ranges, then test on real devices:
+
+| Motion type | Suggested duration |
+|---|---:|
+| Micro feedback (hover, press, toggle) | 120–200 ms |
+| Component transition (drawer, tab, card state) | 180–300 ms |
+| Section reveal / editorial transition | 300–500 ms |
+| Decorative showcase motion | 500–700 ms, only when it adds meaning |
+
+- Prefer transform and opacity; avoid animating layout properties that cause repeated reflow.
+- Use gentle easing; avoid bounce, elastic, flashing, spinning, and exaggerated zoom effects.
+- Never delay access to content or require users to wait for an animation.
+- Do not use scroll-jacking, forced scrolling, cursor tricks, or motion that competes with reading.
+- Do not use autoplay motion for essential information. Any auto-moving content needs pause/stop controls.
+- Respect `prefers-reduced-motion`: remove nonessential movement and replace it with instant state changes or simple fades. Do not merely slow down large animations.
+- On touch devices, do not make hover the only way to discover or operate a feature.
+
+## 6. Selective 3D depth
+
+3D is an optional visual accent for a few high-value moments. Prefer lightweight CSS perspective and layered composition over a full 3D engine.
+
+### Appropriate uses
+
+- **Homepage hero:** layered landscape/photo panels or foreground details with very slight depth separation. Keep the main title, search, and primary action perfectly stable and readable.
+- **Featured destination cards:** a restrained image-plane tilt or depth shift on pointer hover for fine-pointer devices only. On touch screens, show the same card without tilt.
+- **Editorial image compositions:** overlap two or three image layers with subtle depth to create a sense of place; preserve a clear reading order.
+- **Map and planner:** use depth only for selected markers, active cards, or focused overlays when it clarifies hierarchy. Do not tilt the actual map or distort geographic relationships.
+
+### 3D limits
+
+- Use CSS `perspective`, `transform-style: preserve-3d`, and small `rotateX`/`rotateY` values only where appropriate.
+- Keep tilt subtle (a few degrees at most) and reset smoothly when the pointer leaves.
+- Disable pointer-following 3D effects for coarse pointers, keyboard navigation, and reduced-motion preferences.
+- Never make text, forms, maps, buttons, or essential information rotate in a way that harms readability or hit targets.
+- Do not add Three.js, React Three Fiber, WebGL, or large 3D assets for decorative effects. Reconsider a 3D dependency only if a real product feature requires interactive 3D and a separate performance/accessibility review approves it.
+- Provide a visually complete static fallback when 3D is unavailable or disabled.
+
+### Implementation approach
+
+1. Use CSS transitions for simple component feedback.
+2. Use the already planned GSAP dependency only for complex, coordinated sequences that CSS cannot express cleanly; do not use GSAP for every hover.
+3. Keep animation code close to the feature it serves and give files descriptive names, such as `destination-card-motion.ts` only if shared logic is genuinely needed.
+4. Clean up event listeners, observers, and GSAP timelines when components unmount.
+5. Avoid continuous animation loops. If a decorative effect must run continuously, keep it low-cost, pause it when off-screen, and test battery/performance impact.
+6. Check that animation does not cause layout shift, block interaction, or reduce map responsiveness.
+
+### Motion and 3D quality check
+
+Before accepting an effect, ask:
+- Does it explain feedback, hierarchy, or spatial depth—or is it only decoration?
+- Is the page still understandable if the effect is removed?
+- Does it work with keyboard, touch, and reduced-motion settings?
+- Is it smooth on a low-end mobile device and a slow connection?
+- Does it preserve Khmer/English text readability and layout stability?
+
+If an effect fails any of these checks, simplify it or remove it.
+
+## 7. Responsive behavior
 
 Test at minimum:
 - 360 px mobile width.
@@ -114,7 +179,7 @@ Test at minimum:
 
 Do not simply shrink desktop layouts. Recompose navigation, map, timeline, and cards for mobile.
 
-## 7. Accessibility baseline
+## 8. Accessibility baseline
 
 Target WCAG 2.2 AA:
 - Keyboard operability and visible focus.
@@ -130,7 +195,7 @@ Target WCAG 2.2 AA:
 
 Reference: https://www.w3.org/TR/WCAG22/
 
-## 8. UX principles (non-negotiable)
+## 9. UX principles (non-negotiable)
 
 Explore Cambo must feel like a carefully art-directed travel companion, while remaining as easy to use as a familiar consumer app. Beauty is not a substitute for clarity. Every screen must help the traveler answer: **Where am I? What can I do here? What happens if I choose this?**
 
@@ -145,7 +210,7 @@ Explore Cambo must feel like a carefully art-directed travel companion, while re
 9. **Never make users rely on memory.** Use visible labels, summaries, breadcrumbs, selected states, and clear next steps instead of requiring users to remember previous screens.
 10. **No dead ends.** Every empty, unavailable, or error state should explain why and provide a useful next action.
 
-## 9. Information architecture and navigation
+## 10. Information architecture and navigation
 
 ### Primary public navigation
 
@@ -166,7 +231,7 @@ Keep the brand mark and language switch easy to find. Account actions belong in 
 - Provide a clear back path from maps, galleries, dialogs, and planner subviews.
 - Do not make hover the only way to reveal navigation or actions.
 
-## 10. Core user journeys
+## 11. Core user journeys
 
 ### Journey A — Discover a destination
 
@@ -205,7 +270,7 @@ Keep the brand mark and language switch easy to find. Account actions belong in 
 - Show moderation status after submission and explain that publication may take time.
 - Make report, edit suggestion, and account privacy controls easy to locate.
 
-## 11. Page-level UX requirements
+## 12. Page-level UX requirements
 
 ### Home
 
@@ -277,7 +342,7 @@ Keep the brand mark and language switch easy to find. Account actions belong in 
 - Forms should be grouped by task, support draft/save feedback, and warn before leaving with unsaved changes.
 - Admin screens must remain responsive; on narrow screens, convert tables to stacked record summaries or provide a deliberate horizontal-scroll pattern with clear affordance.
 
-## 12. Visual art direction and component quality
+## 13. Visual art direction and component quality
 
 ### Overall visual character
 
@@ -312,7 +377,7 @@ The interface should feel **warm, adventurous, calm, contemporary, and distinctl
 - Dialogs have a clear title, concise consequence, obvious cancel action, focus management, and Escape behavior where appropriate.
 - Avoid auto-playing audio/video and avoid blocking popups on first visit.
 
-## 13. Responsive and touch behavior
+## 14. Responsive and touch behavior
 
 Design mobile-first, then enhance for larger screens. At 360 px wide, users must be able to search, read place details, save a place, and edit a trip without horizontal page scrolling.
 
@@ -323,7 +388,7 @@ Design mobile-first, then enhance for larger screens. At 360 px wide, users must
 - Avoid fixed elements that cover form fields, map attribution, or browser controls.
 - Test portrait and landscape layouts, virtual keyboard behavior, and long Khmer labels.
 
-## 14. Localization and inclusive content
+## 15. Localization and inclusive content
 
 - Every interface string comes from a translation resource; no hardcoded UI labels in components.
 - Khmer is not a visual afterthought: review native Khmer copy, line-height, font rendering, punctuation, and line wrapping with fluent readers.
@@ -332,7 +397,7 @@ Design mobile-first, then enhance for larger screens. At 360 px wide, users must
 - Use plain language and explain travel terms that may be unfamiliar to first-time visitors.
 - Never rely on color, position, shape, or animation alone to convey meaning.
 
-## 15. Performance and resilience UX
+## 16. Performance and resilience UX
 
 - Target a fast first meaningful view on a mid-range mobile device and constrained network.
 - Prioritize hero image loading without downloading every gallery image immediately.
@@ -342,7 +407,7 @@ Design mobile-first, then enhance for larger screens. At 360 px wide, users must
 - Avoid layout shift by reserving image and map dimensions.
 - Map experiences must not prevent access to the equivalent place list when map tiles fail or load slowly.
 
-## 16. Usability validation
+## 17. Usability validation
 
 Before declaring a major screen complete, test it with at least these tasks:
 
@@ -357,7 +422,7 @@ Before declaring a major screen complete, test it with at least these tasks:
 
 Record observed confusion, task completion, time-on-task where useful, and accessibility issues. Fix critical blockers before adding decorative polish.
 
-## 17. Design QA checklist (definition of done)
+## 18. Design QA checklist (definition of done)
 
 - [ ] Page has one clear primary purpose and primary action.
 - [ ] Visual hierarchy is obvious at a glance; no tiny or low-contrast essential text.
@@ -367,6 +432,9 @@ Record observed confusion, task completion, time-on-task where useful, and acces
 - [ ] Keyboard navigation, focus order, dialog focus handling, and touch targets are checked.
 - [ ] WCAG 2.2 AA contrast and semantics are reviewed; color is never the only cue.
 - [ ] Reduced-motion preference is respected; animation never blocks content or controls.
+- [ ] Motion is limited to purposeful feedback/transitions; no constant or excessive animation.
+- [ ] Any 3D effect is subtle, has a static fallback, and is disabled for reduced-motion/coarse-pointer contexts.
+- [ ] No 3D effect distorts maps, text, forms, or interactive hit targets; mobile performance is checked.
 - [ ] Images have correct rights metadata, responsive loading, and appropriate alt text.
 - [ ] Search/filter/map state and unsaved user work are preserved where expected.
 - [ ] Important facts show source and verification/estimate status.
@@ -376,6 +444,6 @@ Record observed confusion, task completion, time-on-task where useful, and acces
 A screen is not “finished” because it looks attractive in a static screenshot. It is finished when it is clear, usable, responsive, accessible, trustworthy, and resilient in its real interaction states.
 
 
-## 18. Research-led design reference
+## 19. Research-led design reference
 
 The full UX research basis, reference-product analysis, user journeys, page specifications, testing plan, and anti-template quality gate live in [`UX_RESEARCH_AND_REFERENCES.md`](./UX_RESEARCH_AND_REFERENCES.md). Read it before designing or implementing a major user-facing flow. It is a mandatory companion to this design system.

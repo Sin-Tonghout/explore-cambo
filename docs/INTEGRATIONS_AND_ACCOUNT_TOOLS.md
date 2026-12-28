@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document defines how Explore Cambo work should use the capabilities available in the user's current ChatGPT account. It prevents unnecessary packages and services, and prevents the project from assuming that a listed plugin is already connected or usable.
+This document defines how Explore Cambo work should use the capabilities available in the user's current AI assistant account. It prevents unnecessary packages and services, and prevents the project from assuming that a listed plugin is already connected or usable.
 
 ## Mandatory review before major work
 
@@ -14,15 +14,15 @@ At the start of a substantial feature or project phase:
 4. **Prefer what already works.** Use an existing native capability or connected integration before searching for another one.
 5. **Search only for a real gap.** If a required external service is not accessible, search the plugin directory or provider documentation for the specific capability. Do not browse/install plugins just to increase the tool count.
 6. **Ask before account changes.** Never install, connect, authorize, grant scopes, or change permissions without the user's explicit approval.
-7. **Check production suitability separately.** A ChatGPT plugin/connector is not automatically a production API for the Explore Cambo website. Confirm that the provider offers a documented API/SDK, permitted use, server-side authentication, suitable rate limits, and a deployment model.
+7. **Check production suitability separately.** An AI assistant plugin/connector is not automatically a production API for the Explore Cambo website. Confirm that the provider offers a documented API/SDK, permitted use, server-side authentication, suitable rate limits, and a deployment model.
 8. **Record the decision.** Add the date, relevant findings, status, chosen approach, alternatives, and limitations below. Recheck in later phases because account capabilities can change.
 
 ## How to decide whether to use an account capability
 
 | Capability type | What it means | Project rule |
 |---|---|---|
-| ChatGPT skill | Instructions that guide the assistant | Read and follow it when relevant; do not add it as an application dependency. |
-| Built-in ChatGPT tool | A capability provided directly in the current session | Use it for suitable research or assistance; do not assume the deployed app can call it. |
+| AI assistant skill | Instructions that guide the assistant | Read and follow it when relevant; do not add it as an application dependency. |
+| Built-in AI assistant tool | A capability provided directly in the current session | Use it for suitable research or assistance; do not assume the deployed app can call it. |
 | Connected plugin/connector | An account-level integration with confirmed actions and authorization | Use only for work supported by its exposed actions and granted access. |
 | Available but not installed plugin | A discoverable option, not currently connected | Do not claim it is usable; ask before suggesting installation/connection if it is genuinely needed. |
 | Production API/SDK | An external service explicitly integrated into Explore Cambo | Evaluate technical fit, pricing, terms, privacy, coverage, reliability, security, and fallback. |
@@ -44,7 +44,7 @@ Before adopting a provider, document:
 - Data portability and the effort required to replace the provider.
 - Tests using realistic Cambodian locations and expected failure cases.
 
-Do not expose private API keys in browser code. Do not rely on a ChatGPT account connector for production requests unless the provider explicitly supports that integration pattern and the project has implemented it securely.
+Do not expose private API keys in browser code. Do not rely on an AI assistant account connector for production requests unless the provider explicitly supports that integration pattern and the project has implemented it securely.
 
 ## Initial account capability audit — 2026-12-27
 
@@ -65,7 +65,7 @@ No other installed skill was returned by the current skill listing during this c
 
 ### Relevant plugin search findings
 
-- **Tripsy** appeared in plugin discovery as a travel itinerary assistant, but its result reported `installed: false`. Treat it as available for consideration, not connected or usable. It may help with ChatGPT-side itinerary organization, but it is not a production API for Explore Cambo by default.
+- **Tripsy** appeared in plugin discovery as a travel itinerary assistant, but its result reported `installed: false`. Treat it as available for consideration, not connected or usable. It may help with AI-assistant-side itinerary organization, but it is not a production API for Explore Cambo by default.
 - **Figma** appeared as an available design connector with `installed: false`. It is not currently confirmed as connected.
 - Other results such as Notion, Trello, Linear, Firecrawl, and Superpowers also reported `installed: false` in the searches performed; they are not assumed to be connected.
 - Search results are not exhaustive. Search for a specific capability again when a real project need arises.

@@ -108,3 +108,10 @@ No open-source license has been selected. Do not assume the project is open sour
 ## UX and design research
 
 Read [`docs/UX_RESEARCH_AND_REFERENCES.md`](docs/UX_RESEARCH_AND_REFERENCES.md) before designing major features. It documents travel-product references, research limitations, human-centered journeys, screen specifications, and usability testing.
+
+
+## Early homepage exception (2026-12-28)
+
+The homepage may be built before Phase 5 in a minimal `apps/web` Next.js setup.
+It needs no database or API. Sample content must be clearly labelled as demo data.
+This does not mark Phase 1 or Phase 5 as complete.

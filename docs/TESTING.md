@@ -50,7 +50,10 @@
 - Keyboard-only navigation.
 - Visible focus.
 - Screen-reader labels and error messages.
-- Reduced-motion mode.
+- Reduced-motion mode: nonessential motion/3D is removed or simplified, with no hidden content.
+- Motion feedback and transitions remain brief, purposeful, and do not block interaction.
+- 3D effects have static fallbacks, are disabled for coarse pointers where appropriate, and do not distort text, controls, or maps.
+- Animation performance is checked on a representative low-end mobile device; no unnecessary continuous animation or layout shift.
 - Color contrast.
 - 200% zoom/reflow.
 - Khmer font and mixed-script layout.
