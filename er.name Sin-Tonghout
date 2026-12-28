@@ -1,0 +1,36 @@
+[33mf330a78[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m Add homepage and update docs
+ .agents/skills/backend-api/SKILL.md                |   27 [32m+[m
+ .agents/skills/frontend-design/SKILL.md            |   55 [32m+[m
+ .agents/skills/mobile-development/SKILL.md         |   25 [32m+[m
+ .agents/skills/motion-design/SKILL.md              |   24 [32m+[m
+ .agents/skills/testing/SKILL.md                    |   24 [32m+[m
+ .gitignore                                         |    5 [32m+[m
+ explore-cambo/AGENTS.md => AGENTS.md               |   21 [32m+[m[31m-[m
+ ...ambo-Blueprint.md => Explore-Cambo-Blueprint.md |   22 [32m+[m[31m-[m
+ explore-cambo/README.md => README.md               |    7 [32m+[m
+ apps/web/.gitignore                                |    5 [32m+[m
+ apps/web/AGENTS.md                                 |   17 [32m+[m
+ apps/web/app/globals.css                           |   13 [32m+[m
+ apps/web/app/layout.tsx                            |   15 [32m+[m
+ apps/web/app/page.tsx                              |    5 [32m+[m
+ apps/web/components/home-content.ts                |   27 [32m+[m
+ apps/web/components/home-page.tsx                  |   88 [32m++[m
+ apps/web/package.json                              |   23 [32m+[m
+ apps/web/pnpm-lock.yaml                            | 1126 [32m++++++++++++++++++++[m
+ apps/web/pnpm-workspace.yaml                       |    2 [32m+[m
+ apps/web/postcss.config.mjs                        |    3 [32m+[m
+ apps/web/tsconfig.json                             |   20 [32m+[m
+ {explore-cambo/docs => docs}/API.md                |    0
+ {explore-cambo/docs => docs}/ARCHITECTURE.md       |    2 [32m+[m[31m-[m
+ {explore-cambo/docs => docs}/CONTENT_GUIDE.md      |    0
+ {explore-cambo/docs => docs}/DATABASE.md           |    0
+ {explore-cambo/docs => docs}/DECISIONS.md          |   11 [32m+[m[31m-[m
+ {explore-cambo/docs => docs}/DEPLOYMENT.md         |    0
+ {explore-cambo/docs => docs}/DESIGN.md             |  110 [32m+[m[31m-[m
+ .../INTEGRATIONS_AND_ACCOUNT_TOOLS.md              |   12 [32m+[m[31m-[m
+ {explore-cambo/docs => docs}/PROJECT.md            |    0
+ {explore-cambo/docs => docs}/SECURITY.md           |    0
+ {explore-cambo/docs => docs}/TESTING.md            |    5 [32m+[m[31m-[m
+ {explore-cambo/docs => docs}/TODO.md               |    2 [32m+[m[31m-[m
+ .../docs => docs}/UX_RESEARCH_AND_REFERENCES.md    |    0
+ 34 files changed, 1657 insertions(+), 39 deletions(-)
