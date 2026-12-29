@@ -11,3 +11,4 @@ body { background: var(--bg); color: var(--text); font-family: "Segoe UI", "Noto
 .layer { transform: rotateY(-14deg) rotateX(4deg); transition: transform .4s ease; }
 .stack:hover .layer { transform: none; }
 @media (prefers-reduced-motion: reduce) { .layer { transition: none; } }
+h1:lang(km) { line-height: 1.5; }

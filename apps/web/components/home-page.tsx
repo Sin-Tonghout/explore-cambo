@@ -22,7 +22,7 @@ export default function HomePage() {
       <div className="bg-(--band) text-[#f7f3e8]">
         <header className="mx-auto flex max-w-6xl flex-wrap items-center gap-5 px-5 py-4">
           <strong className="mr-auto text-xl">Explore Cambo</strong>
-          <nav className="flex gap-5">
+          <nav className="order-last flex w-full gap-5 md:order-none md:w-auto">
             <a href="#places">{text.places}</a>
             <a href="#planning">{text.planning}</a>
           </nav>
@@ -64,8 +64,8 @@ export default function HomePage() {
           <div aria-live="polite">
             {found.map((place) => (
               <article key={place.color} className="mt-8 grid gap-4 border-t-4 pt-4 md:grid-cols-3" style={{ borderColor: place.color }}>
-                <div className="relative h-64 md:col-span-3 md:h-96">
-                  <Image src={place.photo.src} alt={place[language].name} fill sizes="(max-width: 1152px) 100vw, 1152px" className="rounded object-cover" />
+                <div className="relative h-64 md:col-span-3 md:h-[34rem]">
+                  <Image src={place.photo.src} alt={place[language].name} fill sizes="(max-width: 1152px) 100vw, 1152px" className="rounded object-cover object-[center_20%]" />
                 </div>
                 <h3 className="text-2xl font-semibold">{place[language].name}</h3>
                 <p>{place[language].area}</p>
