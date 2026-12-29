@@ -1,6 +1,6 @@
 // Demo content only. Verify destination text before publishing.
 export const homeText = {
-  en: {
+  en: { button: "Search", skip: "Skip to destinations", shown: "Places shown:",
     places: "Destinations", planning: "Trip planning", switchTo: "ខ្មែរ",
     title: "See Cambodia at your own pace",
     intro: "Find places that interest you, from old temples to quiet rivers and islands.",
@@ -9,7 +9,7 @@ export const homeText = {
     soon: "Trip planning is coming soon", steps: ["Choose places", "Arrange your days", "Set a budget"],
     footer: "Explore Cambo is in development.",
   },
-  km: {
+  km: { button: "\u179F\u17D2\u179C\u17C2\u1784\u179A\u1780", skip: "\u179A\u17C6\u179B\u1784\u1791\u17C5\u1782\u17C4\u179B\u178A\u17C5", shown: "\u1785\u17C6\u1793\u17BD\u1793\u1780\u1793\u17D2\u179B\u17C2\u1784\u17D6",
     places: "គោលដៅ", planning: "រៀបចំដំណើរ", switchTo: "English",
     title: "ស្វែងយល់ពីកម្ពុជាតាមចង្វាក់របស់អ្នក",
     intro: "ស្វែងរកកន្លែងដែលអ្នកចាប់អារម្មណ៍ ពីប្រាសាទបុរាណ ដល់ទន្លេស្ងប់ស្ងាត់ និងកោះ។",

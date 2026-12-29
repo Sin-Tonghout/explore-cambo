@@ -5,10 +5,14 @@
 
 body { background: var(--bg); color: var(--text); font-family: "Segoe UI", "Noto Sans Khmer", "Khmer UI", system-ui, sans-serif; line-height: 1.6; }
 :lang(km) { line-height: 1.9; }
-:focus-visible { outline: 3px solid var(--stone); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 .stack { perspective: 900px; }
 .layer { transform: rotateY(-14deg) rotateX(4deg); transition: transform .4s ease; }
 .stack:hover .layer { transform: none; }
 @media (prefers-reduced-motion: reduce) { .layer { transition: none; } }
 h1:lang(km) { line-height: 1.5; }
+
+:root { --focus: #8a5a3b; }
+@media (prefers-color-scheme: dark) { :root { --focus: #c9a77c; } }
+.on-dark { --focus: #c9a77c; }

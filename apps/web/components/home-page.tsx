@@ -19,7 +19,8 @@ export default function HomePage() {
 
   return (
     <div lang={language}>
-      <div className="bg-(--band) text-[#f7f3e8]">
+      <a href="#places" className="sr-only focus:not-sr-only focus:block focus:p-3">{text.skip}</a>
+      <div className="on-dark bg-(--band) text-[#f7f3e8]">
         <header className="mx-auto flex max-w-6xl flex-wrap items-center gap-5 px-5 py-4">
           <strong className="mr-auto text-xl">Explore Cambo</strong>
           <nav className="order-last flex w-full gap-5 md:order-none md:w-auto">
@@ -35,7 +36,14 @@ export default function HomePage() {
           <div>
             <h1 className="text-4xl font-semibold md:text-6xl md:leading-tight">{text.title}</h1>
             <p className="mt-5 max-w-md text-lg">{text.intro}</p>
-            <label className="mt-8 block">
+            <form
+              role="search"
+              onSubmit={(event) => {
+                event.preventDefault();
+                document.getElementById("places")?.scrollIntoView();
+              }}
+            >
+              <label className="mt-8 block">
               {text.search}
               <input
                 type="search"
@@ -44,13 +52,15 @@ export default function HomePage() {
                 className="mt-2 block w-full max-w-md rounded bg-[#f7f3e8] px-4 py-3 text-[#252825]"
               />
             </label>
+              <button type="submit" className="mt-3 rounded border border-(--stone) px-5 py-2">{text.button}</button>
+            </form>
           </div>
-          <div className="stack mx-auto w-full max-w-sm" aria-hidden="true">
+          <div className="stack mx-auto w-full max-w-sm">
             <div className="layer">
               {demoPlaces.map((place, index) => (
-                <div key={place.color} className="mx-auto flex h-24 items-end p-4 text-xl shadow-xl" style={{ background: `linear-gradient(transparent 30%, rgb(0 0 0 / .65)), url(${place.photo.src}) center / cover`, width: `${60 + index * 20}%` }}>
+                <a key={place.color} href={`#place-${place.color.slice(1)}`} onClick={() => setQuery("")} className="mx-auto flex h-24 items-end p-4 text-xl shadow-xl" style={{ background: `linear-gradient(transparent 30%, rgb(0 0 0 / .65)), url(${place.photo.src}) center / cover`, width: `${60 + index * 20}%` }}>
                   {place[language].area}
-                </div>
+                </a>
               ))}
             </div>
           </div>
@@ -62,10 +72,11 @@ export default function HomePage() {
           <h2 className="text-3xl font-semibold">{text.places}</h2>
           <p className="mt-1">{text.demo}</p>
           <div aria-live="polite">
+            <p className="mt-2">{text.shown} {found.length}</p>
             {found.map((place) => (
-              <article key={place.color} className="mt-8 grid gap-4 border-t-4 pt-4 md:grid-cols-3" style={{ borderColor: place.color }}>
+              <article id={`place-${place.color.slice(1)}`} key={place.color} className="mt-8 grid gap-4 border-t-4 pt-4 md:grid-cols-3" style={{ borderColor: place.color }}>
                 <div className="relative h-64 md:col-span-3 md:h-[34rem]">
-                  <Image src={place.photo.src} alt={place[language].name} fill sizes="(max-width: 1152px) 100vw, 1152px" className="rounded object-cover object-[center_20%]" />
+                  <Image src={place.photo.src} loading={place.photo.src === "/photos/angkor.jpg" ? "eager" : "lazy"} alt={place[language].name} fill sizes="(max-width: 1152px) 100vw, 1152px" className="rounded object-cover object-[center_20%]" />
                 </div>
                 <h3 className="text-2xl font-semibold">{place[language].name}</h3>
                 <p>{place[language].area}</p>
@@ -86,7 +97,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="bg-(--band) px-5 py-8 text-center text-[#f7f3e8]">
+      <footer className="on-dark bg-(--band) px-5 py-8 text-center text-[#f7f3e8]">
         <p>{text.footer}</p>
         <ul className="mt-4 text-sm">
           {demoPlaces.map((place) => (
