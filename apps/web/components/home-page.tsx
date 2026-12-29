@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { demoPlaces, homeText } from "./home-content";
 
-export default function HomePage() {
-  const [language, setLanguage] = useState<"en" | "km">("en");
+export default function HomePage({ initialLanguage }: { initialLanguage: "en" | "km" }) {
+  const [language, setLanguage] = useState(initialLanguage);
   const [query, setQuery] = useState("");
   const text = homeText[language];
 
@@ -78,7 +79,7 @@ export default function HomePage() {
                 <div className="relative h-64 md:col-span-3 md:h-[34rem]">
                   <Image src={place.photo.src} loading={place.photo.src === "/photos/angkor.jpg" ? "eager" : "lazy"} alt={place[language].name} fill sizes="(max-width: 1152px) 100vw, 1152px" className="rounded object-cover object-[center_20%]" />
                 </div>
-                <h3 className="text-2xl font-semibold">{place[language].name}</h3>
+                <h3 className="text-2xl font-semibold"><Link className="underline" href={`/places/${place.en.area.toLowerCase().replaceAll(" ", "-")}?lang=${language}`}>{place[language].name}</Link></h3>
                 <p>{place[language].area}</p>
                 <p>{place[language].text}</p>
               </article>
