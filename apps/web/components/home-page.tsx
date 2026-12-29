@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { demoPlaces, homeText } from "./home-content";
 
@@ -47,7 +48,7 @@ export default function HomePage() {
           <div className="stack mx-auto w-full max-w-sm" aria-hidden="true">
             <div className="layer">
               {demoPlaces.map((place, index) => (
-                <div key={place.color} className="mx-auto flex h-24 items-end p-4 text-xl shadow-xl" style={{ background: place.color, width: `${60 + index * 20}%` }}>
+                <div key={place.color} className="mx-auto flex h-24 items-end p-4 text-xl shadow-xl" style={{ background: `linear-gradient(transparent 30%, rgb(0 0 0 / .65)), url(${place.photo.src}) center / cover`, width: `${60 + index * 20}%` }}>
                   {place[language].area}
                 </div>
               ))}
@@ -63,6 +64,9 @@ export default function HomePage() {
           <div aria-live="polite">
             {found.map((place) => (
               <article key={place.color} className="mt-8 grid gap-4 border-t-4 pt-4 md:grid-cols-3" style={{ borderColor: place.color }}>
+                <div className="relative h-64 md:col-span-3 md:h-96">
+                  <Image src={place.photo.src} alt={place[language].name} fill sizes="(max-width: 1152px) 100vw, 1152px" className="rounded object-cover" />
+                </div>
                 <h3 className="text-2xl font-semibold">{place[language].name}</h3>
                 <p>{place[language].area}</p>
                 <p>{place[language].text}</p>
@@ -82,7 +86,17 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="bg-(--band) px-5 py-8 text-center text-[#f7f3e8]">{text.footer}</footer>
+      <footer className="bg-(--band) px-5 py-8 text-center text-[#f7f3e8]">
+        <p>{text.footer}</p>
+        <ul className="mt-4 text-sm">
+          {demoPlaces.map((place) => (
+            <li key={place.color}>
+              {place.en.area}: <a className="underline" href={place.photo.source}>photo</a> by {place.photo.author},{" "}
+              <a className="underline" href={place.photo.licenseUrl}>{place.photo.license}</a>, resized and cropped
+            </li>
+          ))}
+        </ul>
+      </footer>
     </div>
   );
 }
