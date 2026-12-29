@@ -148,3 +148,9 @@
 - [ ] Map provider production quota.
 - [ ] Release checklist and rollback plan.
 - [ ] Publish privacy policy, terms, and content correction process.
+
+## Early homepage progress (2026-12-29)
+
+- Done: first homepage in `apps/web` with a Khmer/English switch, demo search, three credited photos, and a "coming soon" planning section.
+- Open: Khmer wording review, verification of destination text, accessibility check, automated tests.
+- Phase 1 and Phase 5 are not complete.
