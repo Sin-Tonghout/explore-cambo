@@ -154,3 +154,9 @@
 - Done: first homepage in `apps/web` with a Khmer/English switch, demo search, three credited photos, and a "coming soon" planning section.
 - Open: Khmer wording review, verification of destination text, accessibility check, automated tests.
 - Phase 1 and Phase 5 are not complete.
+
+## Early feature progress (2026-12-29)
+
+- Done: search feedback, skip link, destination detail pages, and a simple trip planner saved in the browser.
+- Open: budget tools, database and API, Khmer wording review, verified destination information, automated tests.
+- No roadmap phase is complete.
