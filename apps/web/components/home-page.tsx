@@ -89,7 +89,7 @@ export default function HomePage({ initialLanguage }: { initialLanguage: "en" | 
         </section>
 
         <section id="planning" className="py-16">
-          <h2 className="text-3xl font-semibold">{text.soon}</h2>
+          <h2 className="text-3xl font-semibold"><Link className="underline" href={`/plan?lang=${language}`}>{text.soon}</Link></h2>
           <ol className="mt-6 grid list-inside list-decimal gap-4 text-xl md:grid-cols-3">
             {text.steps.map((step) => (
               <li key={step}>{step}</li>

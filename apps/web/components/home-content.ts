@@ -6,7 +6,7 @@ export const homeText = {
     intro: "Find places that interest you, from old temples to quiet rivers and islands.",
     search: "Search a place or province", demo: "Demo content for design preview",
     none: "No demo destination matches. Try Kampot or Siem Reap.",
-    soon: "Trip planning is coming soon", steps: ["Choose places", "Arrange your days", "Set a budget"],
+    soon: "Plan your trip", steps: ["Choose places", "Arrange your days", "Set a budget (coming soon)"],
     footer: "Explore Cambo is in development.",
   },
   km: { button: "\u179F\u17D2\u179C\u17C2\u1784\u179A\u1780", skip: "\u179A\u17C6\u179B\u1784\u1791\u17C5\u1782\u17C4\u179B\u178A\u17C5", shown: "\u1785\u17C6\u1793\u17BD\u1793\u1780\u1793\u17D2\u179B\u17C2\u1784\u17D6",
@@ -15,7 +15,7 @@ export const homeText = {
     intro: "ស្វែងរកកន្លែងដែលអ្នកចាប់អារម្មណ៍ ពីប្រាសាទបុរាណ ដល់ទន្លេស្ងប់ស្ងាត់ និងកោះ។",
     search: "ស្វែងរកកន្លែង ឬខេត្ត", demo: "ទិន្នន័យសាកល្បងសម្រាប់មើលការរចនា",
     none: "រកមិនឃើញទេ។ សាកល្បង កំពត ឬ សៀមរាប។",
-    soon: "មុខងាររៀបចំដំណើរនឹងមកដល់ឆាប់ៗ", steps: ["ជ្រើសរើសកន្លែង", "រៀបចំថ្ងៃ", "កំណត់ថវិកា"],
+    soon: "\u179A\u17C0\u1794\u1785\u17C6\u178A\u17C6\u178E\u17BE\u179A\u179A\u1794\u179F\u17CB\u17A2\u17D2\u1793\u1780", steps: ["ជ្រើសរើសកន្លែង", "រៀបចំថ្ងៃ", "កំណត់ថវិកា"],
     footer: "Explore Cambo កំពុងអភិវឌ្ឍ។",
   },
 };
