@@ -58,7 +58,7 @@ export default function HomePage({ initialLanguage }: { initialLanguage: "en" | 
           </div>
           <div className="stack mx-auto w-full max-w-sm">
             <div className="layer">
-              {demoPlaces.map((place, index) => (
+              {demoPlaces.slice(0, 3).map((place, index) => (
                 <a key={place.color} href={`#place-${place.color.slice(1)}`} onClick={() => setQuery("")} className="mx-auto flex h-24 items-end p-4 text-xl shadow-xl" style={{ background: `linear-gradient(transparent 30%, rgb(0 0 0 / .65)), url(${place.photo.src}) center / cover`, width: `${60 + index * 20}%` }}>
                   {place[language].area}
                 </a>

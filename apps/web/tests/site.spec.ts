@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 test("search finds a place in English and Khmer", async ({ page }) => {
   await page.goto("/");
   const search = page.getByRole("searchbox");
+  await expect(page.locator("article")).toHaveCount(6);
   await search.fill("kampot");
   await expect(page.locator("article")).toHaveCount(1);
   await search.fill("\u1780\u17C6\u1796\u178F");
@@ -12,7 +13,7 @@ test("search finds a place in English and Khmer", async ({ page }) => {
 });
 
 test("place pages open and unknown places show not found", async ({ page }) => {
-  for (const slug of ["siem-reap", "kampot", "preah-sihanouk"]) {
+  for (const slug of ["siem-reap", "kampot", "preah-sihanouk", "phnom-penh", "battambang", "mondulkiri"]) {
     const response = await page.goto(`/places/${slug}`);
     expect(response?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
