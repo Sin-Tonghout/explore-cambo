@@ -72,19 +72,19 @@ export default function HomePage({ initialLanguage }: { initialLanguage: "en" | 
         <section id="places" className="py-16">
           <h2 className="text-3xl font-semibold">{text.places}</h2>
           <p className="mt-1">{text.demo}</p>
-          <div aria-live="polite">
-            <p className="mt-2">{text.shown} {found.length}</p>
+          <div aria-live="polite" className="mt-4 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            <p className="col-span-full">{text.shown} {found.length}</p>
             {found.map((place) => (
-              <article id={`place-${place.color.slice(1)}`} key={place.color} className="mt-8 grid gap-4 border-t-4 pt-4 md:grid-cols-3" style={{ borderColor: place.color }}>
-                <div className="relative h-64 md:col-span-3 md:h-[34rem]">
-                  <Image src={place.photo.src} loading={place.photo.src === "/photos/angkor.jpg" ? "eager" : "lazy"} alt={place[language].name} fill sizes="(max-width: 1152px) 100vw, 1152px" className="rounded object-cover object-[center_20%]" />
+              <article id={`place-${place.color.slice(1)}`} key={place.color} className="flex flex-col gap-2 border-t-4 pt-4" style={{ borderColor: place.color }}>
+                <div className="relative aspect-[4/3]">
+                  <Image src={place.photo.src} loading={place.photo.src === "/photos/angkor.jpg" ? "eager" : "lazy"} alt={place[language].name} fill sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" className="rounded object-cover object-[center_20%]" />
                 </div>
                 <h3 className="text-2xl font-semibold"><Link className="underline" href={`/places/${place.en.area.toLowerCase().replaceAll(" ", "-")}?lang=${language}`}>{place[language].name}</Link></h3>
                 <p>{place[language].area}</p>
                 <p>{place[language].text}</p>
               </article>
             ))}
-            {found.length === 0 && <p className="mt-8">{text.none}</p>}
+            {found.length === 0 && <p className="col-span-full">{text.none}</p>}
           </div>
         </section>
 
